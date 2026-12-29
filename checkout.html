@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Lohit & Co</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="checkout-page">
+  <header class="header">
+    <a href="index.html" class="brand">LOHIT <i>&</i> CO</a>
+    <a href="index.html" class="text-link">Continue shopping <span>↗</span></a>
+  </header>
+  <main class="checkout-main">
+    <p class="eyebrow">SECURE CONCIERGE CHECKOUT</p>
+    <h1 class="checkout-title">Complete your selection</h1>
+    <div class="checkout-layout">
+      <form class="checkout-form" id="checkoutForm">
+        <div class="form-row">
+          <label>First name<input name="firstName" required autocomplete="given-name"></label>
+          <label>Last name<input name="lastName" required autocomplete="family-name"></label>
+        </div>
+        <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+        <label>Phone number<input type="tel" name="phone" required autocomplete="tel"></label>
+        <label>Delivery address<textarea name="address" required autocomplete="street-address"></textarea></label>
+        <div class="form-row">
+          <label>City<input name="city" required autocomplete="address-level2"></label>
+          <label>PIN code<input name="pin" required pattern="[0-9]{6}" autocomplete="postal-code"></label>
+        </div>
+        <button class="place-order" type="submit">Request purchase</button>
+        <div class="checkout-confirmation" id="confirmation">Thank you. Our concierge will contact you to arrange payment and insured delivery.</div>
+      </form>
+      <aside class="checkout-summary">
+        <h2>Your selection</h2>
+        <div id="summaryItems"></div>
+        <div class="summary-total"><span>Subtotal</span><strong id="summaryTotal">₹0</strong></div>
+        <p style="font-size:11px;color:var(--muted)">Final delivery and registration charges are confirmed by our concierge.</p>
+      </aside>
+    </div>
+  </main>
+  <script>
+    const cart = JSON.parse(localStorage.getItem("lohitCart") || "[]");
+    const items = document.getElementById("summaryItems");
+    items.innerHTML = cart.length ? cart.map(i => `<div class="summary-item"><img src="${i.image}" alt="${i.name}"><div><h3>${i.name}</h3><p>${i.brand} • Qty ${i.qty}</p></div><strong>${i.displayPrice}</strong></div>`).join("") : '<p class="empty-checkout">Your garage is empty.</p>';
+    document.getElementById("summaryTotal").textContent = `₹${cart.reduce((n,i)=>n+i.price*i.qty,0).toLocaleString("en-IN")}`;
+    document.getElementById("checkoutForm").addEventListener("submit",e=>{
+      e.preventDefault();
+      if(!cart.length){document.getElementById("confirmation").textContent="Please add a machine before requesting purchase.";document.getElementById("confirmation").style.display="block";return;}
+      document.getElementById("confirmation").style.display="block";
+      localStorage.removeItem("lohitCart");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lohit & Co — premium superbikes and supercars in India.">
+  <title>Lohit & Co — Luxury Motor Machines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">India's premier destination for rare motor machines <span>•</span> Prices shown in INR</div>
+  <header class="header">
+    <a href="#" class="brand" aria-label="Lohit and Co home">LOHIT <i>&</i> CO</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#motorcycles">Superbikes</a>
+      <a href="#harley">Harley-Davidson</a>
+      <a href="#supercars">Supercars</a>
+      <a href="#checkout">Checkout</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Open search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" id="cartToggle" aria-label="Open garage">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuToggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel">
+    <div class="search-inner">
+      <input id="searchInput" type="search" placeholder="Search brand or model..." aria-label="Search motor machines">
+      <button id="closeSearch" aria-label="Close search">×</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow">THE LOHIT & CO GARAGE</p>
+        <h1>Machines with<br><em>extraordinary soul.</em></h1>
+        <p class="hero-copy">A hand-selected collection of superbikes and supercars — where engineering meets obsession.</p>
+        <a class="primary-btn" href="#motorcycles">Explore the collection <span>→</span></a>
+      </div>
+      <div class="hero-note"><span>01</span><i></i><p>POWER. PRECISION. PRESTIGE.</p></div>
+    </section>
+
+    <section class="trust-strip" aria-label="Store benefits">
+      <div><b>EXCLUSIVE COLLECTION</b><span>Rare motorcycles & supercars</span></div>
+      <div><b>INDIA-WIDE DELIVERY</b><span>Secure, insured transport</span></div>
+      <div><b>PERSONAL CONCIERGE</b><span>Dedicated specialist support</span></div>
+    </section>
+
+    <section class="section" id="motorcycles">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE TWO-WHEEL EDIT</p><h2>Superbike icons</h2></div>
+        <a href="#harley" class="text-link">Harley-Davidson collection <span>↗</span></a>
+      </div>
+      <div class="filters" aria-label="Filter motorcycles">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Harley-Davidson">Harley-Davidson</button>
+        <button class="filter" data-filter="Kawasaki">Kawasaki</button>
+        <button class="filter" data-filter="Triumph">Triumph</button>
+        <button class="filter" data-filter="Suzuki">Suzuki</button>
+        <button class="filter" data-filter="BMW">BMW</button>
+        <button class="filter" data-filter="Ducati">Ducati</button>
+        <button class="filter" data-filter="Other">Other</button>
+      </div>
+      <div class="product-grid" id="bikeGrid"></div>
+    </section>
+
+    <section class="editorial">
+      <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1800&q=90" alt="Premium motorcycle" loading="lazy">
+      <div class="editorial-content">
+        <p class="eyebrow">THE HARLEY LEGACY</p>
+        <h2>Freedom, forged<br><em>in steel.</em></h2>
+        <p>Explore our complete curated Harley-Davidson range, from touring legends to the newest performance machines — with the X440 excluded.</p>
+        <a href="#harley" class="light-link">Explore Harley-Davidson <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="harley">
+      <div class="section-heading">
+        <div><p class="eyebrow">MILWAUKEE MOTOR</p><h2>Harley-Davidson range</h2></div>
+      </div>
+      <div class="product-grid" id="harleyGrid"></div>
+    </section>
+
+    <section class="section supercar-section" id="supercars">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE FOUR-WHEEL EDIT</p><h2>Top 10 supercar brands</h2></div>
+      </div>
+      <div class="product-grid" id="carGrid"></div>
+    </section>
+
+    <section class="newsletter">
+      <p class="eyebrow">THE INNER CIRCLE</p>
+      <h2>Be first in line.</h2>
+      <p>Private previews, rare arrivals and bespoke buying opportunities.</p>
+      <form id="newsletterForm">
+        <input type="email" required placeholder="Your email address" aria-label="Email address">
+        <button type="submit">Join the circle <span>→</span></button>
+      </form>
+      <small id="newsletterMessage"></small>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div><a href="#" class="brand footer-brand">LOHIT <i>&</i> CO</a><p>Exceptional machines for extraordinary lives.</p></div>
+      <div><h4>Motorcycles</h4><a href="#motorcycles">Superbikes</a><a href="#harley">Harley-Davidson</a></div>
+      <div><h4>Automobiles</h4><a href="#supercars">Supercars</a><a href="#checkout">Checkout</a></div>
+      <div><h4>Visit us</h4><p>India<br>Mon–Sat, 10 AM–7 PM IST</p><a href="mailto:concierge@lohitandco.com">concierge@lohitandco.com</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Lohit & Co. All rights reserved.</span><span>Prices include applicable taxes • Currency: INR</span></div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping garage">
+    <div class="cart-header"><h3>Your garage</h3><button id="closeCart" aria-label="Close garage">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div><span>Subtotal</span><strong id="cartTotal">₹0</strong></div>
+      <p>Taxes included. Insured delivery quoted separately.</p>
+      <a class="checkout-link" href="checkout.html">Proceed to checkout <span>→</span></a>
+    </div>
+  </aside>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
